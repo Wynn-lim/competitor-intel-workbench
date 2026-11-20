@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>李明杰 · AI 作品集（AI 编导工作台 · 竞品情报工作台 · PRD）</title>
-    <meta name="description" content="李明杰的 AI 作品集：AI 编导 Agent 工作台、独角鲸竞品情报工作台、AI 编导 Agent 产品需求文档。" />
+    <title>李明杰 · AI 作品集（AI 编导工作台 · 竞品情报工作台 · 分层检索 RAG · PRD）</title>
+    <meta name="description" content="李明杰的 AI 作品集：AI 编导 Agent 工作台、独角鲸竞品情报工作台、研发合规知识库分层检索 RAG、AI 编导 Agent 产品需求文档。" />
     <style>
       * { box-sizing: border-box; }
       html, body { margin: 0; padding: 0; }
@@ -34,6 +34,11 @@
       .card .meta { font-size: 12px; color: #6b7386; border-top: 1px solid #1e2330; padding-top: 12px; }
       .card .go { font-size: 13px; color: #8b7cf8; font-weight: 600; margin-top: 10px; }
       .card.primary { border-color: #3b3f6b; background: linear-gradient(160deg, #161a2b 0%, #12151d 60%); }
+      .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
+      .card.wide p { max-width: 62ch; margin-bottom: 0; }
+      .card.wide .go { margin-top: 12px; }
+      .card.wide .side { text-align: right; min-width: 150px; }
+      @media (max-width: 640px) { .card.wide { grid-template-columns: 1fr; } .card.wide .side { text-align: left; } }
 
       .links { margin-top: 36px; padding-top: 24px; border-top: 1px solid #1e2330; font-size: 13px; color: #6b7386; }
       .links a { color: #8b93a7; text-decoration: none; margin-right: 20px; }
@@ -46,8 +51,8 @@
       <div class="kicker">AI 作品集 · Portfolio</div>
       <h1>李明杰 · AI 应用与 Agent 工作流</h1>
       <p class="sub">
-        两个<b>可点开真实数据的工作台</b>，加一份<b>完整产品需求文档</b>。
-        所有展示数据均为真实运行结果，不是演示样例。
+        两个<b>可点开真实数据的工作台</b>，一份<b>完整产品需求文档</b>，
+        加一个<b>分层检索架构案例</b>。所有展示数据均为真实运行结果，不是演示样例。
       </p>
 
       <div class="cards">
@@ -74,15 +79,30 @@
           <div class="go">阅读 PRD →</div>
           <div class="meta">7 章 · 含可交互 Demo</div>
         </a>
+
+        <a class="card wide" href="./rd-rag/">
+          <div>
+            <div class="tag">架构 03 · 只读快照</div>
+            <h2>研发合规知识库 · 分层检索 RAG</h2>
+            <p>研发费用在中国有五个并行监管口径，同一笔支出结论可能相反——委外在加计下按 80% 计入委托方，在 R&D 统计下委托方不计入。系统把 70 个政策条目做成四层索引，其中<b>纠错层单独分块、单独索引</b>：807 条「市面常见说法其实是错的」若与正文同池检索，会直接把错误说法当结论输出。另有三道门判定「库内暂无」，不编造文号与比例。</p>
+            <div class="go">查看检索快照 →</div>
+          </div>
+          <div class="side">
+            <div class="meta" style="border-top:0;padding-top:0">3,823 分块<br />四层索引<br />807 条勘误<br />检索命中 10/10</div>
+          </div>
+        </a>
       </div>
 
       <div class="links">
         <a href="https://wynn-lim.github.io/limmingjie-ai-pm/">← 求职作品集主页</a>
+        <a href="https://github.com/Wynn-lim/rd-compliance-rag">分层检索 RAG · 源码仓库</a>
       </div>
 
       <footer>
         李明杰<br />
-        本站为 GitHub Pages 静态托管。需要 LLM Key 的交互功能（生成、重跑、人工评分、实拍回填）在本地运行时可用。
+        本站为 GitHub Pages 静态托管。需要 LLM Key 的交互功能（生成、重跑、人工评分、实拍回填）在本地运行时可用。<br />
+        「分层检索 RAG」为只读检索快照：页面数据由本地系统离线跑一遍分层检索后导出，已做敏感内容过滤；
+        完整系统在此之外还有 LLM 生成层。
       </footer>
     </div>
   </body>
